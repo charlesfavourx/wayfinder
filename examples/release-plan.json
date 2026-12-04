@@ -1,0 +1,135 @@
+{
+  "tasks": [
+    {
+      "id": "compile",
+      "duration": 4,
+      "depends_on": [],
+      "resources": {
+        "runner": 1
+      },
+      "earliest_start": 0,
+      "latest_start": 0,
+      "slack": 0,
+      "critical": true,
+      "start": 0,
+      "end": 4,
+      "resource_delay": 0
+    },
+    {
+      "id": "security-scan",
+      "duration": 5,
+      "depends_on": [
+        "compile"
+      ],
+      "resources": {
+        "runner": 1
+      },
+      "earliest_start": 4,
+      "latest_start": 8,
+      "slack": 4,
+      "critical": false,
+      "start": 4,
+      "end": 9,
+      "resource_delay": 0
+    },
+    {
+      "id": "unit-tests",
+      "duration": 3,
+      "depends_on": [
+        "compile"
+      ],
+      "resources": {
+        "runner": 1
+      },
+      "earliest_start": 4,
+      "latest_start": 4,
+      "slack": 0,
+      "critical": true,
+      "start": 4,
+      "end": 7,
+      "resource_delay": 0
+    },
+    {
+      "id": "package",
+      "duration": 2,
+      "depends_on": [
+        "unit-tests"
+      ],
+      "resources": {
+        "runner": 1
+      },
+      "earliest_start": 7,
+      "latest_start": 7,
+      "slack": 0,
+      "critical": true,
+      "start": 7,
+      "end": 9,
+      "resource_delay": 0
+    },
+    {
+      "id": "integration-tests",
+      "duration": 4,
+      "depends_on": [
+        "package"
+      ],
+      "resources": {
+        "runner": 1,
+        "staging": 1
+      },
+      "earliest_start": 9,
+      "latest_start": 9,
+      "slack": 0,
+      "critical": true,
+      "start": 9,
+      "end": 13,
+      "resource_delay": 0
+    },
+    {
+      "id": "migration-rehearsal",
+      "duration": 3,
+      "depends_on": [
+        "package"
+      ],
+      "resources": {
+        "runner": 1,
+        "staging": 1
+      },
+      "earliest_start": 9,
+      "latest_start": 10,
+      "slack": 1,
+      "critical": false,
+      "start": 13,
+      "end": 16,
+      "resource_delay": 4
+    },
+    {
+      "id": "release",
+      "duration": 1,
+      "depends_on": [
+        "security-scan",
+        "integration-tests",
+        "migration-rehearsal"
+      ],
+      "resources": {},
+      "earliest_start": 13,
+      "latest_start": 13,
+      "slack": 0,
+      "critical": true,
+      "start": 16,
+      "end": 17,
+      "resource_delay": 3
+    }
+  ],
+  "resources": {
+    "runner": 2,
+    "staging": 1
+  },
+  "makespan": 17,
+  "dependency_lower_bound": 14,
+  "resource_overhead": 3,
+  "utilization": {
+    "runner": 0.6176470588235294,
+    "staging": 0.4117647058823529
+  },
+  "algorithm": "longest-remaining-path list scheduling"
+}

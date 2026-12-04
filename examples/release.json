@@ -1,0 +1,12 @@
+{
+  "resources": {"runner": 2, "staging": 1},
+  "tasks": [
+    {"id": "compile", "duration": 4, "resources": {"runner": 1}},
+    {"id": "unit-tests", "duration": 3, "depends_on": ["compile"], "resources": {"runner": 1}},
+    {"id": "security-scan", "duration": 5, "depends_on": ["compile"], "resources": {"runner": 1}},
+    {"id": "package", "duration": 2, "depends_on": ["unit-tests"], "resources": {"runner": 1}},
+    {"id": "integration-tests", "duration": 4, "depends_on": ["package"], "resources": {"runner": 1, "staging": 1}},
+    {"id": "migration-rehearsal", "duration": 3, "depends_on": ["package"], "resources": {"runner": 1, "staging": 1}},
+    {"id": "release", "duration": 1, "depends_on": ["security-scan", "integration-tests", "migration-rehearsal"]}
+  ]
+}

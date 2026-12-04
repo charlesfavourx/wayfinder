@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wayfinder-dag-planner"
+version = "0.1.0"
+description = "Dependency-aware planning with critical paths and resource constraints"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+
+[project.scripts]
+wayfinder = "wayfinder.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["wayfinder*"]
